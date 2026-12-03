@@ -1,9 +1,12 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
 
-const uploadsRoot = path.resolve(__dirname, '../../uploads');
+const uploadsRoot = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'smartlearn-uploads')
+  : path.resolve(__dirname, '../../uploads');
 
 function createUploader({ subfolder, allowedExtensions, maxSizeMB }) {
   const targetDir = path.join(uploadsRoot, subfolder);

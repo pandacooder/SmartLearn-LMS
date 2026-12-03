@@ -1,4 +1,5 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -60,6 +61,9 @@ const authLimiter = rateLimit({
 // Serve uploaded media & generated study guides
 const uploadsDir = path.resolve(__dirname, '../uploads');
 app.use('/uploads', express.static(uploadsDir));
+if (process.env.VERCEL) {
+  app.use('/uploads', express.static(path.join(os.tmpdir(), 'smartlearn-uploads')));
+}
 
 // Health check
 app.get('/api/health', (_req, res) => {

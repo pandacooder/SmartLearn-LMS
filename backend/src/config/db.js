@@ -24,7 +24,10 @@ async function connectDB() {
     registerCleanup();
     return mongoose.connection;
   } catch (err) {
-    if (process.env.USE_EMBEDDED_MONGO === 'false') {
+    if (
+      process.env.USE_EMBEDDED_MONGO === 'false' ||
+      (process.env.VERCEL && process.env.USE_EMBEDDED_MONGO !== 'true')
+    ) {
       console.error('[DB] Failed to connect to MongoDB:', err.message);
       throw err;
     }
