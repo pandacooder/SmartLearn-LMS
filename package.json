@@ -1,0 +1,17 @@
+{
+  "name": "smartlearn-lms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmartLearn - Full-Stack Learning Management System (LMS)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "seed": "node backend/src/seed.js",
+    "test:api": "node backend/src/test-api.js",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
