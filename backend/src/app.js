@@ -83,9 +83,9 @@ app.use('/api/certificates', certificateRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
-// Serve built frontend in production
+// Serve built frontend whenever frontend/dist exists
 const frontendDist = path.resolve(__dirname, '../../frontend/dist');
-if (process.env.NODE_ENV === 'production' && fs.existsSync(frontendDist)) {
+if (process.env.NODE_ENV !== 'test' && fs.existsSync(frontendDist)) {
   app.use(express.static(frontendDist));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
